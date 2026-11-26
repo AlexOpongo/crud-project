@@ -22,6 +22,32 @@ include 'header.php'
   ;
   ?>
 
+  <?php
+  if (isset($_GET['msg']) && $_GET['msg'] == 'updated') {
+    echo '
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <strong>Student</strong> updated successfully.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+    ';
+  }
+  ;
+  ?>
+
+   <?php
+  if (isset($_GET['msg']) && $_GET['msg'] == 'deleted') {
+    echo '
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <strong>Student</strong> deleted successfully.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+    ';
+  }
+  ;
+  ?>
+
+
+
   <div class="border rounded-3 overflow-auto">
     <table class="table table-striped mb-0">
       <thead>
@@ -47,12 +73,30 @@ include 'header.php'
             <td><?= $row['course'] ?></td>
             <td><?= date('d M, Y H:i', strtotime($row['created_at'])) ?></td>
             <td>
-              <a href="" class="btn btn-warning">Edit</a>
-              <button class="btn btn-danger">Delete</button>
+              <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-warning">Edit</a>
+              <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal<?= $row['id'] ?>">Delete</button>
+
+              <div class="modal" tabindex="-1" id="deleteModal<?= $row['id'] ?>">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title">Confirm Delete</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                      <p>Are you sure you want to delete <strong><?= $row['full_name']?></strong>?</p>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                      <a href="delete.php?id=<?= $row['id'] ?>" class="btn btn-danger">Yes, Delete</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </td>
           </tr>
 
-        <?php
+          <?php
         endwhile;
         ?>
 
