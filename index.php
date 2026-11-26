@@ -34,7 +34,7 @@ include 'header.php'
   ;
   ?>
 
-   <?php
+  <?php
   if (isset($_GET['msg']) && $_GET['msg'] == 'deleted') {
     echo '
     <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -74,7 +74,8 @@ include 'header.php'
             <td><?= date('d M, Y H:i', strtotime($row['created_at'])) ?></td>
             <td>
               <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-warning">Edit</a>
-              <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal<?= $row['id'] ?>">Delete</button>
+              <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                data-bs-target="#deleteModal<?= $row['id'] ?>">Delete</button>
 
               <div class="modal" tabindex="-1" id="deleteModal<?= $row['id'] ?>">
                 <div class="modal-dialog">
@@ -84,7 +85,7 @@ include 'header.php'
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      <p>Are you sure you want to delete <strong><?= $row['full_name']?></strong>?</p>
+                      <p>Are you sure you want to delete <strong><?= $row['full_name'] ?></strong>?</p>
                     </div>
                     <div class="modal-footer">
                       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
